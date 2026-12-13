@@ -1,0 +1,10 @@
+<%= t(".heading", name: @user.first_name) %>
+
+<%= t(".intro") %>
+
+<%= @has_child ? t(".next_book") : t(".next_child") %>
+<%= @has_child ? teachers_url(locale: I18n.locale) : new_student_url(locale: I18n.locale) %>
+
+<%= t("family_mailer.shared.help") %>
+
+<%= t("family_mailer.shared.footer") %>

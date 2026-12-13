@@ -1,0 +1,23 @@
+en:
+  family_mailer:
+    shared:
+      help: "Do you have a question? Just reply to this email and we will help you."
+      footer: "You receive this email because you created an account on Mojtam3na."
+    welcome:
+      subject: "Welcome to Mojtam3na"
+      heading: "Welcome, %{name}!"
+      intro: "Thank you for joining Mojtam3na. Your child can learn Arabic and the Quran in live one-to-one video lessons with qualified teachers."
+      next_child: "Your next step is to add your child's profile, so you can book a lesson."
+      next_book: "Your next step is to choose a teacher and book the free 30-minute trial lesson."
+      button_child: "Add my child"
+      button_book: "Find a teacher"
+    how_it_works:
+      subject: "How Mojtam3na works"
+      heading: "How Mojtam3na works"
+      intro: "Here is everything you need to start, in five simple steps."
+      step1: "Add your child's profile (first name, age and level)."
+      step2: "Browse the teachers and filter by the language they speak and the subject they teach."
+      step3: "Book the free 30-minute trial lesson with the teacher you like (one free trial per child with each teacher)."
+      step4: "On the day of the lesson, open your booking and press the button to join the video call. There is nothing to install."
+      step5: "If you are happy, book regular 60-minute lessons. You can cancel up to 6 hours before a lesson."
+      button: "Find a teacher"

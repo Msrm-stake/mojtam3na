@@ -1,0 +1,96 @@
+<% fmt = ->(time) { time ? time.in_time_zone("Europe/Paris").strftime("%d/%m/%Y %H:%M") : "—" } %>
+<div class="container py-4">
+  <p><%= link_to t(".back"), admin_families_path, class: "btn btn-outline-primary btn-sm" %></p>
+  <h1 class="h3 mb-3"><%= @family.full_name %></h1>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <h2 class="h5"><%= t(".account") %></h2>
+      <dl class="row mb-0">
+        <dt class="col-5"><%= t(".email") %></dt><dd class="col-7"><%= @family.email %></dd>
+        <dt class="col-5"><%= t(".phone") %></dt><dd class="col-7"><%= @family.phone.presence || "—" %></dd>
+        <dt class="col-5"><%= t(".country") %></dt><dd class="col-7"><%= @family.country_code.presence || "—" %></dd>
+        <dt class="col-5"><%= t(".language") %></dt><dd class="col-7"><%= @family.locale %></dd>
+        <dt class="col-5"><%= t(".time_zone") %></dt><dd class="col-7"><%= @family.time_zone %></dd>
+        <dt class="col-5"><%= t(".signed_up") %></dt><dd class="col-7"><%= fmt.call(@family.created_at) %></dd>
+        <dt class="col-5"><%= t(".terms") %></dt><dd class="col-7"><%= fmt.call(@family.terms_accepted_at) %> <small class="text-muted"><%= @family.terms_version %></small></dd>
+      </dl>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <h2 class="h5"><%= t(".emails") %></h2>
+      <p class="mb-1"><%= t(".welcome_last") %>: <strong><%= fmt.call(@family.welcome_email_sent_at) %></strong></p>
+      <p class="mb-3"><%= t(".how_last") %>: <strong><%= fmt.call(@family.how_it_works_email_sent_at) %></strong></p>
+      <div class="d-flex flex-wrap gap-2">
+        <%= button_to t(".send_welcome"), send_welcome_admin_family_path(@family), method: :patch, class: "btn btn-success",
+                      form: (@family.welcome_email_sent_at ? { data: { turbo_confirm: t(".resend_confirm") } } : {}) %>
+        <%= button_to t(".send_how"), send_how_it_works_admin_family_path(@family), method: :patch, class: "btn btn-outline-success",
+                      form: (@family.how_it_works_email_sent_at ? { data: { turbo_confirm: t(".resend_confirm") } } : {}) %>
+      </div>
+      <p class="small text-muted mt-2"><%= t(".email_note", language: @family.locale) %></p>
+    </div>
+  </div>
+
+  <h2 class="h5 mt-4"><%= t(".children") %> (<%= @students.size %>)</h2>
+  <% if @students.empty? %>
+    <p class="text-muted"><%= t(".no_children") %></p>
+  <% else %>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th><%= t(".child_name") %></th><th><%= t(".age") %></th><th><%= t(".gender") %></th>
+            <th><%= t(".native_language") %></th><th><%= t(".arabic") %></th><th><%= t(".quran") %></th><th><%= t(".goals") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @students.each do |student| %>
+            <tr>
+              <td><%= student.first_name %></td>
+              <td><%= student.age %> <small class="text-muted">(<%= student.birth_date.strftime("%d/%m/%Y") %>)</small></td>
+              <td><%= student.gender.presence || "—" %></td>
+              <td><%= student.native_language ? (student.native_language.try(:name) || student.native_language.try(:code) || student.native_language_id) : "—" %></td>
+              <td><%= student.arabic_level %></td>
+              <td><%= student.quran_level %></td>
+              <td style="min-width:12rem;white-space:pre-wrap;overflow-wrap:anywhere;"><%= student.learning_goals.presence || "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <h2 class="h5 mt-4"><%= t(".bookings") %></h2>
+  <% if @lessons.empty? %>
+    <p class="text-muted"><%= t(".no_bookings") %></p>
+  <% else %>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr><th><%= t(".lesson_date") %></th><th><%= t(".child_name") %></th><th><%= t(".teacher") %></th><th><%= t(".status") %></th></tr>
+        </thead>
+        <tbody>
+          <% @lessons.each do |lesson| %>
+            <tr>
+              <td><%= fmt.call(lesson.try(:starts_at) || lesson.created_at) %></td>
+              <td><%= lesson.student&.first_name %></td>
+              <td><%= lesson.teacher_profile&.user&.full_name %></td>
+              <td><%= lesson.try(:status).presence || "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <div class="border border-danger rounded p-3 mt-4">
+    <h2 class="h6 text-danger"><%= t(".danger") %></h2>
+    <% if @has_payments %>
+      <p class="mb-0"><%= t(".kept_payments") %></p>
+    <% else %>
+      <p><%= t(".delete_text") %></p>
+      <%= button_to t(".delete"), admin_family_path(@family), method: :delete, class: "btn btn-outline-danger",
+                    form: { data: { turbo_confirm: t(".delete_confirm", name: @family.full_name) } } %>
+    <% end %>
+  </div>
+</div>

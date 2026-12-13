@@ -1,0 +1,62 @@
+<div class="container py-4">
+  <h1 class="h3 mb-1"><%= t(".title") %></h1>
+  <p class="text-muted"><%= t(".summary", count: @total) %></p>
+
+  <ul class="nav nav-pills mb-3">
+    <% %w[all no_child no_booking].each do |f| %>
+      <li class="nav-item">
+        <%= link_to "#{t(".filters.#{f}")} (#{@counts[f.to_sym]})", admin_families_path(filter: f, q: @q.presence),
+                    class: "nav-link #{'active' if @filter == f}" %>
+      </li>
+    <% end %>
+  </ul>
+
+  <%= form_with url: admin_families_path, method: :get, class: "row g-2 mb-3" do %>
+    <%= hidden_field_tag :filter, @filter %>
+    <div class="col-12 col-md-6">
+      <%= search_field_tag :q, @q, class: "form-control", placeholder: t(".search") %>
+    </div>
+    <div class="col-auto"><%= submit_tag t(".search_button"), name: nil, class: "btn btn-primary" %></div>
+  <% end %>
+
+  <% fmt = ->(time) { time ? time.in_time_zone("Europe/Paris").strftime("%d/%m/%Y") : "—" } %>
+
+  <% if @families.empty? %>
+    <p class="text-muted"><%= t(".none") %></p>
+  <% else %>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th><%= t(".name") %></th>
+            <th><%= t(".signed_up") %></th>
+            <th class="text-center"><%= t(".children") %></th>
+            <th class="text-center"><%= t(".bookings") %></th>
+            <th class="d-none d-md-table-cell"><%= t(".country") %></th>
+            <th class="d-none d-md-table-cell text-center"><%= t(".welcome") %></th>
+            <th class="d-none d-md-table-cell text-center"><%= t(".how") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @families.each do |family| %>
+            <tr>
+              <td>
+                <%= link_to family.full_name, admin_family_path(family), class: "fw-semibold" %><br>
+                <small class="text-muted"><%= family.email %></small>
+              </td>
+              <td><%= fmt.call(family.created_at) %></td>
+              <td class="text-center"><%= @children_count[family.id].to_i %></td>
+              <td class="text-center"><%= @bookings_count[family.id].to_i %></td>
+              <td class="d-none d-md-table-cell"><%= family.country_code.presence || "—" %> / <%= family.locale %></td>
+              <td class="d-none d-md-table-cell text-center"><%= family.welcome_email_sent_at ? "✓" : "—" %></td>
+              <td class="d-none d-md-table-cell text-center"><%= family.how_it_works_email_sent_at ? "✓" : "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <% if @families.size >= Admin::FamiliesController::LIMIT %>
+      <p class="small text-muted"><%= t(".limit", count: Admin::FamiliesController::LIMIT) %></p>
+    <% end %>
+  <% end %>
+</div>

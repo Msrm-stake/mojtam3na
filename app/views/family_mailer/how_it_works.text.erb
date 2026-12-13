@@ -1,0 +1,13 @@
+<%= t(".heading") %>
+
+<%= t(".intro") %>
+
+<% (1..5).each do |n| %>
+<%= n %>. <%= t(".step#{n}") %>
+<% end %>
+
+<%= teachers_url(locale: I18n.locale) %>
+
+<%= t("family_mailer.shared.help") %>
+
+<%= t("family_mailer.shared.footer") %>

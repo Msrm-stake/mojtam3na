@@ -73,6 +73,18 @@ Rails.application.routes.draw do
         end
       end
 
+      resources :families, only: %i[index show destroy] do
+
+        member do
+
+          patch :send_welcome
+
+          patch :send_how_it_works
+
+        end
+
+      end
+
       resources :bookings, only: %i[index destroy]
 
       resources :payouts, only: %i[index show] do

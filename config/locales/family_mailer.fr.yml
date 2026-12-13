@@ -1,0 +1,23 @@
+fr:
+  family_mailer:
+    shared:
+      help: "Une question ? Répondez simplement à cet e-mail, nous vous aiderons."
+      footer: "Vous recevez cet e-mail car vous avez créé un compte sur Mojtam3na."
+    welcome:
+      subject: "Bienvenue sur Mojtam3na"
+      heading: "Bienvenue, %{name} !"
+      intro: "Merci d'avoir rejoint Mojtam3na. Votre enfant peut apprendre l'arabe et le Coran en cours particuliers en visio avec des enseignants qualifiés."
+      next_child: "Prochaine étape : ajoutez le profil de votre enfant pour pouvoir réserver un cours."
+      next_book: "Prochaine étape : choisissez un enseignant et réservez le cours d'essai gratuit de 30 minutes."
+      button_child: "Ajouter mon enfant"
+      button_book: "Trouver un enseignant"
+    how_it_works:
+      subject: "Comment fonctionne Mojtam3na"
+      heading: "Comment fonctionne Mojtam3na"
+      intro: "Voici l'essentiel pour commencer, en cinq étapes."
+      step1: "Ajoutez le profil de votre enfant (prénom, âge et niveau)."
+      step2: "Parcourez les enseignants et filtrez par langue parlée et par matière enseignée."
+      step3: "Réservez le cours d'essai gratuit de 30 minutes avec l'enseignant de votre choix (un essai gratuit par enfant et par enseignant)."
+      step4: "Le jour du cours, ouvrez votre réservation et cliquez sur le bouton pour rejoindre la visio. Aucun logiciel à installer."
+      step5: "Si vous êtes satisfait, réservez des cours réguliers de 60 minutes. Vous pouvez annuler jusqu'à 6 heures avant le cours."
+      button: "Trouver un enseignant"

@@ -1,0 +1,23 @@
+it:
+  family_mailer:
+    shared:
+      help: "Hai una domanda? Rispondi a questa email e ti aiuteremo."
+      footer: "Ricevi questa email perché hai creato un account su Mojtam3na."
+    welcome:
+      subject: "Benvenuto su Mojtam3na"
+      heading: "Benvenuto, %{name}!"
+      intro: "Grazie per esserti iscritto a Mojtam3na. Tuo figlio può imparare l'arabo e il Corano con lezioni individuali in videochiamata con insegnanti qualificati."
+      next_child: "Il prossimo passo è aggiungere il profilo di tuo figlio, così potrai prenotare una lezione."
+      next_book: "Il prossimo passo è scegliere un insegnante e prenotare la lezione di prova gratuita di 30 minuti."
+      button_child: "Aggiungi mio figlio"
+      button_book: "Trova un insegnante"
+    how_it_works:
+      subject: "Come funziona Mojtam3na"
+      heading: "Come funziona Mojtam3na"
+      intro: "Ecco tutto ciò che serve per iniziare, in cinque passaggi."
+      step1: "Aggiungi il profilo di tuo figlio (nome, età e livello)."
+      step2: "Sfoglia gli insegnanti e filtra per lingua parlata e materia insegnata."
+      step3: "Prenota la lezione di prova gratuita di 30 minuti con l'insegnante che preferisci (una prova gratuita per bambino e per insegnante)."
+      step4: "Il giorno della lezione apri la prenotazione e premi il pulsante per entrare nella videochiamata. Non c'è nulla da installare."
+      step5: "Se sei soddisfatto, prenota lezioni regolari da 60 minuti. Puoi annullare fino a 6 ore prima della lezione."
+      button: "Trova un insegnante"
