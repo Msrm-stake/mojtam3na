@@ -1,0 +1,34 @@
+it:
+  shared:
+    navbar:
+      my_learners: "I miei studenti"
+  students:
+    index:
+      title_learners: "I miei studenti"
+      intro_learners: "Aggiungi un profilo per ogni persona che seguirà le lezioni: tu e, se sei genitore, i tuoi figli. Gli insegnanti vedono solo ciò che inserisci qui."
+      add_self: "Aggiungi il mio profilo"
+      you: "Tu"
+  lessons:
+    new:
+      child: "Studente"
+      add_child_first: "Aggiungi un profilo studente (il tuo o quello di tuo figlio) prima di prenotare una lezione."
+      intro: "Una lezione di prova dura %{minutes} minuti, così lo studente e l'insegnante possono conoscersi."
+  pages:
+    home:
+      hero:
+        title: "Arabo e Corano, insegnati dal vivo nella tua lingua"
+        subtitle: "Insegnanti qualificati e lezioni individuali in videochiamata per bambini e adulti. I genitori hanno una dashboard per seguire ogni passo dei progressi del figlio."
+      trust:
+        language:
+          title: "La tua lingua"
+          text: "Trova insegnanti che spiegano l'arabo e il Corano nella lingua che tu o tuo figlio capite meglio."
+      faq:
+        trial:
+          answer: "Prenoti una breve prima lezione con l'insegnante scelto, così tu (o tuo figlio) e l'insegnante potete capire se vi trovate bene prima di abbonarti."
+        arabic:
+          question: "Io (o mio figlio) devo già conoscere l'arabo?"
+          answer: "No. Gli insegnanti partono dall'alfabeto arabo e adattano il ritmo al livello dello studente."
+      subjects:
+        text: "Le lezioni sono adattate all'età e al livello dello studente."
+      languages:
+        text: "Il sito è disponibile in sei lingue e le lezioni sono spiegate nella lingua dello studente."

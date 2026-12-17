@@ -1,0 +1,34 @@
+es:
+  shared:
+    navbar:
+      my_learners: "Mis estudiantes"
+  students:
+    index:
+      title_learners: "Mis estudiantes"
+      intro_learners: "Añade un perfil para cada persona que tomará clases: tú, y tus hijos si eres padre o madre. Los profesores solo ven lo que introduces aquí."
+      add_self: "Añadir mi propio perfil"
+      you: "Tú"
+  lessons:
+    new:
+      child: "Estudiante"
+      add_child_first: "Añade un perfil de estudiante (el tuyo o el de tu hijo o hija) antes de reservar una clase."
+      intro: "Una clase de prueba dura %{minutes} minutos, para que el estudiante y el profesor se conozcan."
+  pages:
+    home:
+      hero:
+        title: "Árabe y Corán, enseñados en directo en tu propio idioma"
+        subtitle: "Profesores cualificados y clases individuales por videollamada para niños y adultos. Los padres tienen un panel para seguir cada paso del progreso de su hijo."
+      trust:
+        language:
+          title: "Tu idioma"
+          text: "Encuentra profesores que explican árabe y el Corán en el idioma que tú o tu hijo entendéis mejor."
+      faq:
+        trial:
+          answer: "Reservas una primera clase corta con el profesor que elijas, para que tú (o tu hijo) y el profesor veáis si encajáis antes de suscribirte."
+        arabic:
+          question: "¿Necesito yo (o mi hijo) saber ya árabe?"
+          answer: "No. Los profesores empiezan desde el alfabeto árabe y adaptan el ritmo al nivel del estudiante."
+      subjects:
+        text: "Las clases se adaptan a la edad y al nivel del estudiante."
+      languages:
+        text: "El sitio está disponible en seis idiomas y las clases se explican en el idioma del estudiante."

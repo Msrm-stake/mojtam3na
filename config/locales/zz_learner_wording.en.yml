@@ -1,0 +1,34 @@
+en:
+  shared:
+    navbar:
+      my_learners: "My learners"
+  students:
+    index:
+      title_learners: "My learners"
+      intro_learners: "Add a profile for each person who will take lessons: you, and your children if you are a parent. Teachers only see what you enter here."
+      add_self: "Add my own profile"
+      you: "You"
+  lessons:
+    new:
+      child: "Learner"
+      add_child_first: "Please add a learner profile (yours or your child's) before booking a lesson."
+      intro: "A trial lesson lasts %{minutes} minutes, so the learner and the teacher can get to know each other."
+  pages:
+    home:
+      hero:
+        title: "Arabic and Quran, taught live in your own language"
+        subtitle: "Qualified teachers and one-to-one video lessons for children and adults. Parents get a dashboard to follow every step of their child's progress."
+      trust:
+        language:
+          title: "Your language"
+          text: "Find teachers who explain Arabic and the Quran in the language you or your child understands best."
+      faq:
+        trial:
+          answer: "You book a short first lesson with the teacher you chose, so you (or your child) and the teacher can see whether it is a good fit before subscribing."
+        arabic:
+          question: "Do I or my child need to know Arabic already?"
+          answer: "No. Teachers start from the Arabic alphabet and adapt the pace to the learner's level."
+      subjects:
+        text: "Lessons are adapted to the learner's age and level."
+      languages:
+        text: "The website is available in six languages, and lessons are explained in the language the learner speaks."

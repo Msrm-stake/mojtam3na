@@ -1,0 +1,34 @@
+fr:
+  shared:
+    navbar:
+      my_learners: "Mes apprenants"
+  students:
+    index:
+      title_learners: "Mes apprenants"
+      intro_learners: "Ajoutez un profil pour chaque personne qui suivra des cours : vous, et vos enfants si vous êtes parent. Les enseignants ne voient que ce que vous saisissez ici."
+      add_self: "Ajouter mon propre profil"
+      you: "Vous"
+  lessons:
+    new:
+      child: "Apprenant"
+      add_child_first: "Veuillez ajouter un profil d'apprenant (le vôtre ou celui de votre enfant) avant de réserver un cours."
+      intro: "Un cours d'essai dure %{minutes} minutes, pour que l'apprenant et l'enseignant fassent connaissance."
+  pages:
+    home:
+      hero:
+        title: "L'arabe et le Coran, enseignés en direct dans votre langue"
+        subtitle: "Des enseignants qualifiés et des cours particuliers en visio pour enfants et adultes. Les parents disposent d'un tableau de bord pour suivre chaque étape des progrès de leur enfant."
+      trust:
+        language:
+          title: "Votre langue"
+          text: "Trouvez des enseignants qui expliquent l'arabe et le Coran dans la langue que vous ou votre enfant comprenez le mieux."
+      faq:
+        trial:
+          answer: "Vous réservez un court premier cours avec l'enseignant choisi, afin que vous (ou votre enfant) et l'enseignant voyiez si le courant passe avant de vous abonner."
+        arabic:
+          question: "Dois-je (ou mon enfant doit-il) déjà connaître l'arabe ?"
+          answer: "Non. Les enseignants partent de l'alphabet arabe et adaptent le rythme au niveau de l'apprenant."
+      subjects:
+        text: "Les cours sont adaptés à l'âge et au niveau de l'apprenant."
+      languages:
+        text: "Le site est disponible en six langues, et les cours sont expliqués dans la langue de l'apprenant."

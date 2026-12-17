@@ -1,9 +1,15 @@
+<% has_self = @students.any?(&:self_learner?) %>
 <div class="container auth-page">
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <h1 class="h3 mb-0"><%= t(".title") %></h1>
-    <%= link_to t(".add"), new_student_path, class: "btn btn-primary" %>
+    <h1 class="h3 mb-0"><%= has_self ? t(".title_learners") : t(".title") %></h1>
+    <div class="d-flex flex-wrap gap-2">
+      <% unless has_self %>
+        <%= link_to t(".add_self"), new_learner_profile_path, class: "btn btn-outline-primary" %>
+      <% end %>
+      <%= link_to t(".add"), new_student_path, class: "btn btn-primary" %>
+    </div>
   </div>
-  <p class="mt-2 mb-0"><%= t(".intro") %></p>
+  <p class="mt-2 mb-0"><%= has_self ? t(".intro_learners") : t(".intro") %></p>
 
   <% if @students.empty? %>
     <p class="text-body-secondary mt-4"><%= t(".empty") %></p>
@@ -12,7 +18,10 @@
       <% @students.each do |student| %>
         <li class="child-card">
           <div>
-            <div class="child-name"><%= student.first_name %></div>
+            <div class="child-name">
+              <%= student.first_name %>
+              <% if student.self_learner? %><span class="chip chip-gold ms-1"><%= t(".you") %></span><% end %>
+            </div>
             <div class="child-meta"><%= t(".age", age: student.age) %></div>
             <% if student.native_language %>
               <div class="child-meta"><%= t(".speaks") %>: <%= student.native_language.native_name %></div>
