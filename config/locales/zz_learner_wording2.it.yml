@@ -1,0 +1,16 @@
+it:
+  shared:
+    navbar:
+      my_learner_profile: "Il mio profilo"
+  students:
+    index:
+      title_self: "Il mio profilo studente"
+      intro_self: "Gli insegnanti vedono solo ciò che inserisci qui."
+      create_self: "Crea il mio profilo studente"
+      empty_self: "Non hai ancora creato il tuo profilo studente."
+      confirm_self: "Rimuovere il tuo profilo studente?"
+  learner_profiles:
+    updated: "Profilo aggiornato."
+    edit:
+      title: "Modifica il mio profilo studente"
+      submit: "Salva"

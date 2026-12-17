@@ -1,0 +1,11 @@
+<div class="container auth-page">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="auth-card">
+        <h1 class="h3 mb-4"><%= t(".title") %></h1>
+        <%= render "form", student: @student, method: :patch, submit: t(".submit") %>
+        <p class="mt-3 mb-0"><%= link_to t("students.index.title_self"), students_path %></p>
+      </div>
+    </div>
+  </div>
+</div>

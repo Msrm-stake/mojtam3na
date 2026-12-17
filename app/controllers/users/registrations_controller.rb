@@ -18,6 +18,7 @@ module Users
       hash = hash.merge(role: (kind == "teacher" ? "teacher" : "parent")) if kind.present?
       super(hash)
       resource.signup_kind = kind.presence
+      resource.adult_learner = (kind == "learner")
       resource.require_terms_acceptance = true
     end
 

@@ -4,41 +4,7 @@
       <div class="auth-card">
         <h1 class="h3 mb-2"><%= t(".title") %></h1>
         <p class="text-muted mb-4"><%= t(".intro") %></p>
-
-        <%= simple_form_for @student, url: learner_profile_path, method: :post do |f| %>
-          <%= f.error_notification %>
-
-          <%= f.input :first_name, required: true, label: t(".first_name") %>
-          <%= f.input :birth_date, as: :date, html5: true, required: true, label: t(".birth_date"),
-                hint: t(".birth_date_hint"),
-                input_html: { max: 18.years.ago.to_date.iso8601 } %>
-
-          <div class="row">
-            <div class="col-sm-6">
-              <%= f.input :gender, required: false, include_blank: true,
-                    collection: [[t("students.genders.female"), "female"], [t("students.genders.male"), "male"]] %>
-            </div>
-            <div class="col-sm-6">
-              <%= f.input :native_language_id, required: false, include_blank: true,
-                    collection: Language.alphabetical, label_method: :native_name, value_method: :id %>
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col-sm-6">
-              <%= f.input :arabic_level, required: false, include_blank: false,
-                    collection: Student::LEVELS.map { |level| [t("students.levels.#{level}"), level] } %>
-            </div>
-            <div class="col-sm-6">
-              <%= f.input :quran_level, required: false, include_blank: false,
-                    collection: Student::LEVELS.map { |level| [t("students.levels.#{level}"), level] } %>
-            </div>
-          </div>
-
-          <%= f.input :learning_goals, as: :text, required: false, input_html: { rows: 3 } %>
-
-          <%= f.button :submit, t(".submit"), class: "btn btn-primary w-100 mt-2" %>
-        <% end %>
+        <%= render "form", student: @student, method: :post, submit: t(".submit") %>
       </div>
     </div>
   </div>

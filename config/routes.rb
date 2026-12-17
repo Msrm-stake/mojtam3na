@@ -49,7 +49,7 @@ Rails.application.routes.draw do
       collection { patch :update_time_zone }
     end
     resources :students, path: "children", except: :show
-    resource :learner_profile, path: "learner", only: %i[new create]
+    resource :learner_profile, path: "learner", only: %i[new create edit update]
 
     namespace :admin do
       root "teacher_profiles#index"

@@ -1,0 +1,16 @@
+en:
+  shared:
+    navbar:
+      my_learner_profile: "My profile"
+  students:
+    index:
+      title_self: "My learner profile"
+      intro_self: "Teachers only see what you enter here."
+      create_self: "Create my learner profile"
+      empty_self: "You haven't created your learner profile yet."
+      confirm_self: "Remove your learner profile?"
+  learner_profiles:
+    updated: "Profile updated."
+    edit:
+      title: "Edit my learner profile"
+      submit: "Save"

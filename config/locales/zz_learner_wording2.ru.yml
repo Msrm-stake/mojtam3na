@@ -1,0 +1,16 @@
+ru:
+  shared:
+    navbar:
+      my_learner_profile: "Мой профиль"
+  students:
+    index:
+      title_self: "Мой профиль ученика"
+      intro_self: "Преподаватели видят только то, что вы здесь укажете."
+      create_self: "Создать мой профиль ученика"
+      empty_self: "Вы ещё не создали свой профиль ученика."
+      confirm_self: "Удалить ваш профиль ученика?"
+  learner_profiles:
+    updated: "Профиль обновлён."
+    edit:
+      title: "Изменить мой профиль ученика"
+      submit: "Сохранить"

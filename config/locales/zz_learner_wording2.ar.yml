@@ -1,0 +1,16 @@
+ar:
+  shared:
+    navbar:
+      my_learner_profile: "ملفي"
+  students:
+    index:
+      title_self: "ملفي كمتعلم"
+      intro_self: "لا يرى المعلمون إلا ما تدخله هنا."
+      create_self: "إنشاء ملفي كمتعلم"
+      empty_self: "لم تنشئ ملفك كمتعلم بعد."
+      confirm_self: "هل تريد حذف ملفك كمتعلم؟"
+  learner_profiles:
+    updated: "تم تحديث الملف."
+    edit:
+      title: "تعديل ملفي كمتعلم"
+      submit: "حفظ"

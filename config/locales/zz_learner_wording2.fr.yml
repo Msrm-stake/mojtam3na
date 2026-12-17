@@ -1,0 +1,16 @@
+fr:
+  shared:
+    navbar:
+      my_learner_profile: "Mon profil"
+  students:
+    index:
+      title_self: "Mon profil d'apprenant"
+      intro_self: "Les enseignants ne voient que ce que vous saisissez ici."
+      create_self: "Créer mon profil d'apprenant"
+      empty_self: "Vous n'avez pas encore créé votre profil d'apprenant."
+      confirm_self: "Supprimer votre profil d'apprenant ?"
+  learner_profiles:
+    updated: "Profil mis à jour."
+    edit:
+      title: "Modifier mon profil d'apprenant"
+      submit: "Enregistrer"

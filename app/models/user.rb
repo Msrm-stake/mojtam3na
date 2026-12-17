@@ -28,6 +28,11 @@ class User < ApplicationRecord
   validates :locale, inclusion: { in: ->(_user) { I18n.available_locales.map(&:to_s) } }
   validate :time_zone_must_exist
 
+  # An adult who signed up to learn for themselves, or anyone with a learner profile of their own.
+  def learner_account?
+    adult_learner? || students.exists?(self_learner: true)
+  end
+
   def full_name
     [first_name, last_name].compact_blank.join(" ")
   end

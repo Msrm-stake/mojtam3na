@@ -40,7 +40,7 @@
             <li class="nav-item"><%= link_to t(".my_earnings"), earnings_path, class: "nav-link" %></li>
           <% end %>
           <% if current_user.role_parent? %>
-            <li class="nav-item"><%= link_to((current_user.students.exists?(self_learner: true) ? t(".my_learners") : t(".my_children")), students_path, class: "nav-link") %></li>
+            <li class="nav-item"><%= link_to((current_user.adult_learner? ? t(".my_learner_profile") : (current_user.students.exists?(self_learner: true) ? t(".my_learners") : t(".my_children"))), students_path, class: "nav-link") %></li>
           <% end %>
           <% if current_user.role_parent? || current_user.role_teacher? %>
             <li class="nav-item"><%= link_to t(".my_lessons"), lessons_path, class: "nav-link" %></li>

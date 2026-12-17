@@ -19,7 +19,7 @@ class LessonsController < ApplicationController
   end
 
   def new
-    return redirect_to(students_path, alert: t(".add_child_first")) if current_user.students.none?
+    return redirect_to((current_user.adult_learner? ? new_learner_profile_path : students_path), alert: t(".add_child_first")) if current_user.students.none?
 
     prepare_booking_page
   end
