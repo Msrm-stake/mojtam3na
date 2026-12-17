@@ -1,0 +1,5 @@
+ar:
+  accounts:
+    show:
+      roles:
+        learner: "متعلم"

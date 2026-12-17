@@ -11,7 +11,7 @@
           <dt class="col-sm-4"><%= t(".email") %></dt>
           <dd class="col-sm-8"><%= current_user.email %></dd>
           <dt class="col-sm-4"><%= t(".role") %></dt>
-          <dd class="col-sm-8 mb-0"><%= t(".roles.#{current_user.role}") %></dd>
+          <dd class="col-sm-8 mb-0"><%= current_user.adult_learner? ? t(".roles.learner") : t(".roles.#{current_user.role}") %></dd>
         </dl>
         <%= link_to t(".change_login"), edit_user_registration_path %>
       </div>

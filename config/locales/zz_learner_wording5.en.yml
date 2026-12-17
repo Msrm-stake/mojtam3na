@@ -1,0 +1,5 @@
+en:
+  accounts:
+    show:
+      roles:
+        learner: "Learner"

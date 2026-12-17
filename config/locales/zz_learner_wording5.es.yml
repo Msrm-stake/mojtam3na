@@ -1,0 +1,5 @@
+es:
+  accounts:
+    show:
+      roles:
+        learner: "Estudiante"

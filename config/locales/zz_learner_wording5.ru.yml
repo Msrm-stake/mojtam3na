@@ -1,0 +1,5 @@
+ru:
+  accounts:
+    show:
+      roles:
+        learner: "Ученик"

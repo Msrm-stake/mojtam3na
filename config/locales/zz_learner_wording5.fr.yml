@@ -1,0 +1,5 @@
+fr:
+  accounts:
+    show:
+      roles:
+        learner: "Apprenant"
