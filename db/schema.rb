@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_210000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_050000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -343,8 +343,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_210000) do
     t.text "learning_goals"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "self_learner", default: false, null: false
     t.index ["native_language_id"], name: "index_students_on_native_language_id"
     t.index ["parent_id"], name: "index_students_on_parent_id"
+    t.index ["parent_id"], name: "index_students_one_self_learner_per_parent", unique: true, where: "self_learner"
   end
 
   create_table "subjects", force: :cascade do |t|

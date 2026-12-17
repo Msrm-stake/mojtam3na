@@ -12,8 +12,9 @@
             <div class="col-sm-6"><%= f.input :last_name, required: true %></div>
           </div>
 
-          <%= f.input :role, as: :radio_buttons, required: true,
-                collection: User::SIGNUP_ROLES.map { |role| [t("users.roles.#{role}"), role] } %>
+          <%= f.input :signup_kind, as: :radio_buttons, required: true, label: User.human_attribute_name(:role),
+                checked: resource.signup_kind.presence || "parent",
+                collection: %w[parent learner teacher].map { |kind| [t("users.roles.#{kind}"), kind] } %>
           <%= f.input :email, required: true, input_html: { autocomplete: "email" } %>
           <%= f.input :password, required: true, input_html: { autocomplete: "new-password" } %>
           <%= f.input :password_confirmation, required: true, input_html: { autocomplete: "new-password" } %>

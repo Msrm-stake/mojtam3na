@@ -1,0 +1,36 @@
+fr:
+  users:
+    roles:
+      learner: "Je veux apprendre moi-même l'arabe ou le Coran"
+  activerecord:
+    errors:
+      models:
+        student:
+          attributes:
+            birth_date:
+              adult_age: "Vous devez avoir au moins %{min} ans pour créer un profil d'apprenant pour vous-même. Les parents peuvent ajouter le profil d'un enfant."
+  learner_profiles:
+    created: "Votre profil d'apprenant est prêt. Choisissez un enseignant et réservez votre essai gratuit de 30 minutes."
+    exists: "Vous avez déjà un profil d'apprenant."
+    new:
+      title: "Votre profil d'apprenant"
+      intro: "Dites-nous quelques mots sur vous, pour que les enseignants préparent votre premier cours."
+      first_name: "Votre prénom"
+      birth_date: "Votre date de naissance"
+      birth_date_hint: "Vous devez avoir 18 ans ou plus."
+      submit: "Enregistrer et trouver un enseignant"
+  pages:
+    home:
+      hero:
+        learn_yourself: "Je veux apprendre"
+      audience:
+        title: "Cours d'arabe et de Coran pour tous les âges"
+        subtitle: "Cours particuliers en direct avec des enseignants qualifiés, dans votre langue et à l'heure qui vous convient."
+        kids:
+          title: "Pour les enfants"
+          text: "Un parent crée le compte, ajoute le profil de l'enfant et réserve. Les cours sont individuels, avec un enseignant qui parle la langue de votre enfant."
+          button: "Inscription parent"
+        adults:
+          title: "Pour les adultes"
+          text: "Créez votre propre compte et votre profil d'apprenant. Apprenez à lire l'arabe, à réciter le Coran ou à converser, à votre rythme."
+          button: "Inscription apprenant"

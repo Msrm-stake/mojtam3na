@@ -1,6 +1,8 @@
 class Student < ApplicationRecord
   MIN_AGE = 3
   MAX_AGE = 17
+  ADULT_MIN_AGE = 18
+  ADULT_MAX_AGE = 110
   LEVELS = %w[beginner intermediate advanced].freeze
 
   belongs_to :parent, class_name: "User", inverse_of: :students
@@ -25,8 +27,10 @@ class Student < ApplicationRecord
   validates :gender, inclusion: { in: %w[female male] }, allow_nil: true
   validates :learning_goals, length: { maximum: 1000 }
   validates :native_language, presence: true, if: -> { native_language_id.present? }
-  validates :guardian_consent, acceptance: { accept: true }, allow_nil: false, on: :create
+  # A child needs the parent's consent. An adult learner is the account holder, who accepted the terms at sign-up.
+  validates :guardian_consent, acceptance: { accept: true }, allow_nil: false, on: :create, unless: :self_learner?
   validate :age_must_be_in_range
+  validates :self_learner, uniqueness: { scope: :parent_id }, if: :self_learner?
 
   def age(on = Date.current)
     return unless birth_date
@@ -47,7 +51,11 @@ class Student < ApplicationRecord
   def age_must_be_in_range
     return unless birth_date
 
-    errors.add(:birth_date, :age_range, min: MIN_AGE, max: MAX_AGE) unless age.between?(MIN_AGE, MAX_AGE)
+    if self_learner?
+      errors.add(:birth_date, :adult_age, min: ADULT_MIN_AGE) unless age.between?(ADULT_MIN_AGE, ADULT_MAX_AGE)
+    else
+      errors.add(:birth_date, :age_range, min: MIN_AGE, max: MAX_AGE) unless age.between?(MIN_AGE, MAX_AGE)
+    end
   end
 
   # A child with paid lessons is kept. Orders that were never paid carry no money and are removed with the child.

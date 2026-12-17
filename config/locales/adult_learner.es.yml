@@ -1,0 +1,36 @@
+es:
+  users:
+    roles:
+      learner: "Quiero aprender árabe o el Corán yo mismo/a"
+  activerecord:
+    errors:
+      models:
+        student:
+          attributes:
+            birth_date:
+              adult_age: "Debes tener al menos %{min} años para crear un perfil de estudiante para ti. Los padres pueden añadir el perfil de un hijo o hija."
+  learner_profiles:
+    created: "Tu perfil de estudiante está listo. Elige un profesor y reserva tu prueba gratuita de 30 minutos."
+    exists: "Ya tienes un perfil de estudiante."
+    new:
+      title: "Tu perfil de estudiante"
+      intro: "Cuéntanos un poco sobre ti para que los profesores preparen tu primera clase."
+      first_name: "Tu nombre"
+      birth_date: "Tu fecha de nacimiento"
+      birth_date_hint: "Debes tener 18 años o más."
+      submit: "Guardar y buscar un profesor"
+  pages:
+    home:
+      hero:
+        learn_yourself: "Quiero aprender yo"
+      audience:
+        title: "Clases de árabe y Corán para todas las edades"
+        subtitle: "Clases individuales en directo con profesores cualificados, en tu idioma y a tu hora."
+        kids:
+          title: "Para niños"
+          text: "Un padre o una madre crea la cuenta, añade el perfil del niño y reserva. Las clases son individuales, con un profesor que habla el idioma de tu hijo."
+          button: "Registro de padres"
+        adults:
+          title: "Para adultos"
+          text: "Crea tu propia cuenta y tu perfil de estudiante. Aprende a leer árabe, recitar el Corán o conversar, a tu ritmo."
+          button: "Registro de estudiantes"

@@ -15,6 +15,8 @@ class User < ApplicationRecord
 
   # Set by the sign-up form only, so accounts created by scripts or tests do not need the tick.
   attr_accessor :require_terms_acceptance
+  # The choice made on the sign-up form: parent, learner (an adult learning for themselves) or teacher.
+  attr_accessor :signup_kind
   attribute :accept_terms, :boolean
 
   # Every new teacher starts with a pending profile, reviewed before going live.

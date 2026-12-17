@@ -1,0 +1,36 @@
+en:
+  users:
+    roles:
+      learner: "I want to learn Arabic or the Quran myself"
+  activerecord:
+    errors:
+      models:
+        student:
+          attributes:
+            birth_date:
+              adult_age: "You must be at least %{min} years old to create a learner profile for yourself. Parents can add a child profile instead."
+  learner_profiles:
+    created: "Your learner profile is ready. Choose a teacher and book your free 30-minute trial."
+    exists: "You already have a learner profile."
+    new:
+      title: "Your learner profile"
+      intro: "Tell us a little about you, so teachers can prepare your first lesson."
+      first_name: "Your first name"
+      birth_date: "Your date of birth"
+      birth_date_hint: "You must be 18 or older."
+      submit: "Save and find a teacher"
+  pages:
+    home:
+      hero:
+        learn_yourself: "I want to learn myself"
+      audience:
+        title: "Arabic and Quran lessons for every age"
+        subtitle: "Live one-to-one lessons with qualified teachers, in your language and at your time."
+        kids:
+          title: "For children"
+          text: "A parent creates the account, adds the child's profile and books. Lessons are one to one, with a teacher who speaks your child's language."
+          button: "Sign up as a parent"
+        adults:
+          title: "For adults"
+          text: "Create your own account and learner profile. Learn to read Arabic, recite the Quran or hold a conversation, at your own pace."
+          button: "Sign up as a learner"

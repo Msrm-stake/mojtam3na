@@ -7,7 +7,8 @@
         <p class="hero-subtitle"><%= t(".hero.subtitle") %></p>
         <div class="d-flex flex-wrap gap-3">
           <%= link_to t(".hero.find_teacher"), teachers_path, class: "btn btn-primary btn-lg" %>
-          <%= link_to t(".hero.become_teacher"), new_user_registration_path, class: "btn btn-gold btn-lg" %>
+          <%= link_to t(".hero.learn_yourself"), new_user_registration_path(kind: "learner"), class: "btn btn-outline-primary btn-lg" %>
+          <%= link_to t(".hero.become_teacher"), new_user_registration_path(kind: "teacher"), class: "btn btn-gold btn-lg" %>
         </div>
       </div>
       <div class="col-lg-5" aria-hidden="true">
@@ -17,6 +18,24 @@
           <% end %>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title text-center"><%= t(".audience.title") %></h2>
+    <p class="section-subtitle text-center"><%= t(".audience.subtitle") %></p>
+    <div class="row g-4 mt-2">
+      <% { kids: "parent", adults: "learner" }.each do |key, kind| %>
+        <div class="col-md-6">
+          <div class="step-card h-100">
+            <h3 class="h5"><%= t(".audience.#{key}.title") %></h3>
+            <p><%= t(".audience.#{key}.text") %></p>
+            <%= link_to t(".audience.#{key}.button"), new_user_registration_path(kind: kind), class: "btn btn-primary" %>
+          </div>
+        </div>
+      <% end %>
     </div>
   </div>
 </section>
